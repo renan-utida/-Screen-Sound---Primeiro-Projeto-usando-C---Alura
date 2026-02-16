@@ -37,7 +37,7 @@ void ExibirOpcoesMenu()
             break;
         case 4: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
             break;
-        case 5: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
+        case 5: Console.WriteLine("FIM DO PROGRAMA! :)");
             break;
         default: Console.WriteLine("Opção inválida!");
             break;
