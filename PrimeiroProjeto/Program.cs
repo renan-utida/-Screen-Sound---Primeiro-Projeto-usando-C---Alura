@@ -1,7 +1,8 @@
 ﻿// Screen Sound
 string mensagemDeBoasVindas = "Boas vindas ao Screen Sound";
+List<string> listaBandas = new List<string>();
 
-void ExibirMensagemDeBoasVindas()
+void ExibirLogo()
 {
     Console.WriteLine(@"
 
@@ -17,6 +18,7 @@ void ExibirMensagemDeBoasVindas()
 
 void ExibirOpcoesMenu()
 {
+    ExibirLogo();
     Console.WriteLine("\nDigite 1 para registrar uma banda");
     Console.WriteLine("Digite 2 para mostrar todas as bandas");
     Console.WriteLine("Digite 3 para avaliar uma banda");
@@ -29,9 +31,9 @@ void ExibirOpcoesMenu()
 
     switch (opcaoEscolhidaNumerica)
     {
-        case 1: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
+        case 1: RegistrarBandas();
             break;
-        case 2: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
+        case 2: ListarBandas();
             break;
         case 3: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
             break;
@@ -44,5 +46,30 @@ void ExibirOpcoesMenu()
     }
 }
 
-ExibirMensagemDeBoasVindas();
+void RegistrarBandas()
+{
+    Console.Clear();
+    Console.WriteLine("Registro de bandas");
+    Console.Write("Digite o nome da banda que deseja registrar: ");
+    string nomeDaBanda = Console.ReadLine()!;
+    listaBandas.Add(nomeDaBanda);
+    Console.WriteLine($"A banda {nomeDaBanda} foi registrada com sucesso!");
+    Thread.Sleep(3000);
+    Console.Clear();
+    ExibirOpcoesMenu();
+}
+
+void ListarBandas()
+{
+    Console.Clear();
+    Console.WriteLine("Lista das Bandas Registradas");
+    for (int i = 0; i < listaBandas.Count(); i++)
+    {
+        Console.WriteLine(listaBandas[i]);
+    }
+    Thread.Sleep(5000);
+    Console.Clear();
+    ExibirOpcoesMenu();
+}
+
 ExibirOpcoesMenu();
