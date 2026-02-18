@@ -56,11 +56,23 @@ void RegistrarBandas()
     ExibirTituloDaOpcao("Registro das bandas");
     Console.Write("Digite o nome da banda que deseja registrar: ");
     string nomeDaBanda = Console.ReadLine()!;
-    bandasRegistradas.Add(nomeDaBanda, new List<int>());
-    Console.WriteLine($"A banda {nomeDaBanda} foi registrada com sucesso!");
-    Thread.Sleep(4000);
-    Console.Clear();
-    ExibirOpcoesMenu();
+
+    // Verifica se a banda já existe
+    if (bandasRegistradas.ContainsKey(nomeDaBanda))
+    {
+        Console.WriteLine($"\nA banda {nomeDaBanda} já está registrada!");
+        Thread.Sleep(3500);
+        Console.Clear();
+        ExibirOpcoesMenu();
+    }
+    else
+    {
+        bandasRegistradas.Add(nomeDaBanda, new List<int>());
+        Console.WriteLine($"\nA banda {nomeDaBanda} foi registrada com sucesso!");
+        Thread.Sleep(3500);
+        Console.Clear();
+        ExibirOpcoesMenu();
+    }
 }
 
 void ListarBandasRegistradas()
@@ -101,17 +113,49 @@ void AvaliarBanda()
 
     Console.Clear();
     ExibirTituloDaOpcao("Avaliar banda");
+
+    // Mostra as bandas disponíveis
+    Console.WriteLine("Bandas disponíveis para avaliar:");
+    foreach (string banda in bandasRegistradas.Keys)
+    {
+        Console.WriteLine($"- {banda}");
+    }
+
     Console.Write("Digite o nome da banda que deseja avaliar: ");
     string nomeDaBanda = Console.ReadLine()!;
+
     if (bandasRegistradas.ContainsKey(nomeDaBanda))
     {
-        Console.Write($"Qual a nota que a banda {nomeDaBanda} merece: ");
-        int nota = int.Parse(Console.ReadLine()!);
-        bandasRegistradas[nomeDaBanda].Add(nota);
-        Console.WriteLine($"\nA nota {nota} foi registrada com sucesso para a banda {nomeDaBanda}");
-        Thread.Sleep(4500);
-        Console.Clear();
-        ExibirOpcoesMenu();
+        Console.Write($"Qual a nota que a banda {nomeDaBanda} merece (0 a 10): ");
+        string inputNota = Console.ReadLine()!;
+
+        // Valida se a entrada é um número válido
+        if (int.TryParse(inputNota, out int nota))
+        {
+            // Verifica se a nota está entre 0 e 10
+            if (nota >= 0 && nota <= 10)
+            {
+                bandasRegistradas[nomeDaBanda].Add(nota);
+                Console.WriteLine($"\nA nota {nota} foi registrada com sucesso para a banda {nomeDaBanda}");
+                Thread.Sleep(4000);
+                Console.Clear();
+                ExibirOpcoesMenu();
+            }
+            else
+            {
+                Console.WriteLine("\nNota inválida! Por favor, digite um número entre 0 e 10.");
+                Thread.Sleep(3500);
+                Console.Clear();
+                ExibirOpcoesMenu();
+            }
+        }
+        else
+        {
+            Console.WriteLine("\nValor inválido! Por favor, digite apenas números.");
+            Thread.Sleep(3500);
+            Console.Clear();
+            ExibirOpcoesMenu();
+        }
     }
     else
     {
@@ -127,13 +171,31 @@ void ExibirMediaBanda()
 {
     Console.Clear();
     ExibirTituloDaOpcao("Exibir média da banda");
+
+    // Mostra as bandas disponíveis
+    Console.WriteLine("Bandas disponíveis:");
+    foreach (string banda in bandasRegistradas.Keys)
+    {
+        Console.WriteLine($"- {banda}");
+    }
+
     Console.Write("Digite o nome da banda que deseja exibir a média: ");
     string nomeDaBanda = Console.ReadLine()!;
 
     if (bandasRegistradas.ContainsKey(nomeDaBanda))
     {
         List<int> notasDaBanda = bandasRegistradas[nomeDaBanda];
-        Console.WriteLine($"\nA média da banda {nomeDaBanda} é: {notasDaBanda.Average()}.");
+
+        // Verifica se a banda tem notas antes de calcular média
+        if (notasDaBanda.Count > 0)
+        {
+            Console.WriteLine($"\nA média da banda {nomeDaBanda} é: {notasDaBanda.Average()}.");
+        }
+        else
+        {
+            Console.WriteLine($"\nA banda {nomeDaBanda} ainda não possui avaliações.");
+        }
+
         Console.WriteLine("\nDigite qualquer tecla para retornar ao menu principal");
         Console.ReadKey();
         Console.Clear();
