@@ -1,6 +1,10 @@
 ﻿// Screen Sound
 string mensagemDeBoasVindas = "Boas vindas ao Screen Sound";
-List<string> listaBandas = new List<string>();
+// List<string> listaBandas = new List<string> { "U2", "The Beatles", "Calypso"};
+Dictionary<string, List<int>> bandasRegistradas = new Dictionary<string, List<int>>();
+bandasRegistradas.Add("Linkin Park", new List<int> { 10, 8, 6});
+bandasRegistradas.Add("The Beatles", new List<int>());
+
 
 void ExibirLogo()
 {
@@ -33,9 +37,9 @@ void ExibirOpcoesMenu()
     {
         case 1: RegistrarBandas();
             break;
-        case 2: ListarBandas();
+        case 2: ListarBandasRegistradas();
             break;
-        case 3: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
+        case 3: AvaliarBanda();
             break;
         case 4: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
             break;
@@ -49,27 +53,74 @@ void ExibirOpcoesMenu()
 void RegistrarBandas()
 {
     Console.Clear();
-    Console.WriteLine("Registro de bandas");
+    ExibirTituloDaOpcao("Registro das bandas");
     Console.Write("Digite o nome da banda que deseja registrar: ");
     string nomeDaBanda = Console.ReadLine()!;
-    listaBandas.Add(nomeDaBanda);
+    bandasRegistradas.Add(nomeDaBanda, new List<int>());
     Console.WriteLine($"A banda {nomeDaBanda} foi registrada com sucesso!");
-    Thread.Sleep(3000);
+    Thread.Sleep(5000);
     Console.Clear();
     ExibirOpcoesMenu();
 }
 
-void ListarBandas()
+void ListarBandasRegistradas()
 {
     Console.Clear();
-    Console.WriteLine("Lista das Bandas Registradas");
-    for (int i = 0; i < listaBandas.Count(); i++)
+    ExibirTituloDaOpcao("Exibindo todas as bandas registradas");
+    
+    //for (int i = 0; i < listaBandas.Count; i++)
+    //{
+    //    Console.WriteLine($"Banda: {listaBandas[i]}");
+    //}
+
+    foreach (string banda in bandasRegistradas.Keys)
     {
-        Console.WriteLine(listaBandas[i]);
+        Console.WriteLine($"Banda: {banda}");
     }
-    Thread.Sleep(5000);
+    Console.WriteLine("\nDigite qualquer tecla para retornar ao menu principal");
+    Console.ReadKey();
     Console.Clear();
     ExibirOpcoesMenu();
+}
+
+void ExibirTituloDaOpcao(string titulo)
+{
+    int quantidadeLetras = titulo.Length;
+    string asteriscos = string.Empty.PadLeft(quantidadeLetras, '*');
+   
+    Console.WriteLine(asteriscos);
+    Console.WriteLine(titulo);
+    Console.WriteLine(asteriscos + "\n");
+}
+
+void AvaliarBanda()
+{
+    // Digite qual banda deseja avaliar
+    // Se a banda existir no dicionário >> Atribuir uma nota
+    // Senão, volta ao menu principal
+
+    Console.Clear();
+    ExibirTituloDaOpcao("Avaliar banda");
+    Console.Write("Digite o nome da banda que deseja avaliar: ");
+    string nomeDaBanda = Console.ReadLine()!;
+    if (bandasRegistradas.ContainsKey(nomeDaBanda))
+    {
+        Console.Write($"Qual a nota que a banda {nomeDaBanda} merece: ");
+        int nota = int.Parse(Console.ReadLine()!);
+        bandasRegistradas[nomeDaBanda].Add(nota);
+        Console.WriteLine($"\nA nota {nota} foi registrada com sucesso para a banda {nomeDaBanda}");
+        Thread.Sleep(5000);
+        Console.Clear();
+        ExibirOpcoesMenu();
+    }
+    else
+    {
+        Console.WriteLine($"\nA banda {nomeDaBanda} não foi encontrada!");
+        Console.WriteLine("\nDigite qualquer tecla para retornar ao menu principal");
+        Console.ReadKey();
+        Console.Clear();
+        ExibirOpcoesMenu();
+    }
 }
 
 ExibirOpcoesMenu();
