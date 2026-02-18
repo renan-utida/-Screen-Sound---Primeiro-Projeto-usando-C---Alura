@@ -41,7 +41,7 @@ void ExibirOpcoesMenu()
             break;
         case 3: AvaliarBanda();
             break;
-        case 4: Console.WriteLine("Você digitou a opção " + opcaoEscolhida);
+        case 4: ExibirMediaBanda();
             break;
         case 5: Console.WriteLine("FIM DO PROGRAMA! :)");
             break;
@@ -58,7 +58,7 @@ void RegistrarBandas()
     string nomeDaBanda = Console.ReadLine()!;
     bandasRegistradas.Add(nomeDaBanda, new List<int>());
     Console.WriteLine($"A banda {nomeDaBanda} foi registrada com sucesso!");
-    Thread.Sleep(5000);
+    Thread.Sleep(4000);
     Console.Clear();
     ExibirOpcoesMenu();
 }
@@ -109,7 +109,33 @@ void AvaliarBanda()
         int nota = int.Parse(Console.ReadLine()!);
         bandasRegistradas[nomeDaBanda].Add(nota);
         Console.WriteLine($"\nA nota {nota} foi registrada com sucesso para a banda {nomeDaBanda}");
-        Thread.Sleep(5000);
+        Thread.Sleep(4500);
+        Console.Clear();
+        ExibirOpcoesMenu();
+    }
+    else
+    {
+        Console.WriteLine($"\nA banda {nomeDaBanda} não foi encontrada!");
+        Console.WriteLine("\nDigite qualquer tecla para retornar ao menu principal");
+        Console.ReadKey();
+        Console.Clear();
+        ExibirOpcoesMenu();
+    }
+}
+
+void ExibirMediaBanda()
+{
+    Console.Clear();
+    ExibirTituloDaOpcao("Exibir média da banda");
+    Console.Write("Digite o nome da banda que deseja exibir a média: ");
+    string nomeDaBanda = Console.ReadLine()!;
+
+    if (bandasRegistradas.ContainsKey(nomeDaBanda))
+    {
+        List<int> notasDaBanda = bandasRegistradas[nomeDaBanda];
+        Console.WriteLine($"\nA média da banda {nomeDaBanda} é: {notasDaBanda.Average()}.");
+        Console.WriteLine("\nDigite qualquer tecla para retornar ao menu principal");
+        Console.ReadKey();
         Console.Clear();
         ExibirOpcoesMenu();
     }
